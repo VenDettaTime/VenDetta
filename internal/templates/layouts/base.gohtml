@@ -1,0 +1,545 @@
+{{define "layouts/base.gohtml"}}
+<!DOCTYPE html>
+<html data-theme="night" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">{{.Title}}</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+    <link rel="stylesheet" href="/styles/tailwind.css">
+
+    <script src="/scripts/vendors/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/components.css">
+
+
+    <!-- Must be defined before modules -->
+    <script>
+        window.onGlobalsReady = function(callback) {
+            if (window.__globalsReady) {
+                callback();
+            } else {
+                document.addEventListener('globalsReady', callback, { once: true });
+            }
+        };
+    </script>
+
+    <script type="module">
+        import { CATEGORIES } from '/scripts/constants/LoggerConstants.js';
+        import settingsSync from '/scripts/utils/SettingsSync.js';
+
+        window.CATEGORIES = CATEGORIES;
+        window.settingsSync = settingsSync;
+
+        window.__globalsReady = true;
+        document.dispatchEvent(new CustomEvent('globalsReady'));
+    </script>
+
+    <script type="module" src="/scripts/logger.js"></script>
+    <script type="module" src="/scripts/core/PageController.js"></script>
+    <script type="module" src="/scripts/utils/Toast.js"></script>
+    <script type="module" src="/scripts/utils/Modal.js"></script>
+    <script type="module" src="/scripts/utils/TooltipPlacement.js"></script>
+    <script src="/scripts/vendors/htmx.min.js"></script>
+
+    <!-- Must be in head before sidebar template -->
+    <script>
+        window.sidebar = {
+            collapsed: false,
+            hoverExpanded: false,
+            hoverTimeout: null,
+
+            subscribed: false,
+
+            init() {
+                this.collapsed = window.settingsSync?.getBool('settingUiSidebarCollapsed') === true;
+                if (!this.subscribed && window.settingsSync) {
+                    this.subscribed = true;
+                    window.settingsSync.on('settingUiSidebarCollapsed', () => {
+                        this.collapsed = window.settingsSync.getBool('settingUiSidebarCollapsed') === true;
+                        this.updateClasses();
+                    });
+                }
+                this.updateClasses();
+                if (window.lucide) lucide.createIcons();
+            },
+
+            toggle() {
+                this.collapsed = !this.collapsed;
+                window.settingsSync.setBool('settingUiSidebarCollapsed', this.collapsed);
+                this.updateClasses();
+            },
+
+            onEnter() {
+                if (this.collapsed) {
+                    this.hoverTimeout = setTimeout(() => {
+                        this.hoverExpanded = true;
+                        this.updateClasses();
+                    }, 1000);
+                }
+            },
+
+            onLeave() {
+                if (this.hoverTimeout) {
+                    clearTimeout(this.hoverTimeout);
+                    this.hoverTimeout = null;
+                }
+                this.hoverExpanded = false;
+                this.updateClasses();
+            },
+
+            get isExpanded() {
+                return !this.collapsed || this.hoverExpanded;
+            },
+
+            openMobile() {
+                document.body.classList.add('mobile-menu-open');
+            },
+
+            closeMobile() {
+                document.body.classList.remove('mobile-menu-open');
+            },
+
+            updateClasses() {
+                document.body.classList.toggle('sidebar-collapsed', this.collapsed && !this.hoverExpanded);
+                const sidebar = document.getElementById('desktop-sidebar');
+                if (sidebar) {
+                    sidebar.style.width = this.isExpanded ? '16rem' : '5rem';
+                }
+            },
+
+            navActive: ['text-primary', 'border-l-2', 'border-primary', '-ml-px', 'pl-2.5'],
+            navInactive: ['text-base-content/60', 'hover:text-base-content/80', 'hover:bg-base-content/[0.02]'],
+
+            markActive(path) {
+                document.querySelectorAll('#desktop-nav a[href], #mobile-nav a[href]').forEach(link => {
+                    link.classList.remove(...this.navActive, ...this.navInactive);
+                    link.classList.add(...(link.getAttribute('href') === path ? this.navActive : this.navInactive));
+                });
+            }
+        };
+    </script>
+
+    <style>
+        .htmx-swapping { opacity: 0; transition: opacity 50ms ease-out; }
+        #page-content { transition: opacity 50ms ease-in; }
+        #page-content.htmx-settling { opacity: 1; }
+    </style>
+
+
+
+
+
+
+
+<style id="netmon-v9-theme">
+    :root, [data-theme="night"] {
+        --color-base-100: #060609 !important;
+        --color-base-200: #0C0C12 !important;
+        --color-base-300: #14141E !important;
+        --color-base-content: #F4F4F5 !important;
+        --color-primary: #DC2626 !important;
+        --color-primary-content: #FFFFFF !important;
+        --color-accent: #F59E0B !important;
+    }
+    html, body {
+        background-color: #060609 !important;
+        color: #F4F4F5 !important;
+    }
+    /* Hide duplicate OpenRadar chrome inside NetMonSvc Terminal */
+    body.netmon-embedded aside,
+    body.netmon-embedded #sidebar,
+    body.netmon-embedded header {
+        display: none !important;
+    }
+    /* Floating In-Game Overlay mode (Screen 1) - ZERO clipping, ZERO padding, ALL 4 canvases visible! */
+    body.netmon-overlay,
+    body.netmon-overlay html,
+    body.netmon-overlay main,
+    body.netmon-overlay #main-content {
+        background: transparent !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+    }
+    body.netmon-overlay aside,
+    body.netmon-overlay #sidebar,
+    body.netmon-overlay header,
+    body.netmon-overlay #radarSettingsPanel,
+    body.netmon-overlay #playersSection,
+    body.netmon-overlay footer {
+        display: none !important;
+    }
+    body.netmon-overlay #radarLayout {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background: transparent !important;
+    }
+    body.netmon-overlay #radarLayout > .card,
+    body.netmon-overlay #radarLayout > .card > .card-body {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    /* Crisp HD Map Container (NO preserve-3d so drawCanvas/ourPlayerCanvas/uiCanvas ALWAYS render on top!) */
+    #canvasContainer {
+        border: 1.5px solid rgba(220, 38, 38, 0.65) !important;
+        box-shadow: 0 0 22px rgba(0, 0, 0, 0.75) !important;
+        border-radius: 12px !important;
+        background: #0A0A0F !important;
+        overflow: hidden !important;
+    }
+    #mapCanvas {
+        filter: contrast(1.12) saturate(1.15) !important;
+    }
+    /* Enhanced Player Cards on Screen 2 */
+    #playersSection {
+        background: #0B0B11 !important;
+        border: 1px solid #1E1E2B !important;
+        border-radius: 12px !important;
+        padding: 10px !important;
+    }
+    #playersListContainer img {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 6px !important;
+        background: #14141F !important;
+        border: 1px solid #2A2A3B !important;
+    }
+    .netmon-ganker-card {
+        border: 1.5px solid #EF4444 !important;
+        background: rgba(220, 38, 38, 0.16) !important;
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.35) !important;
+    }
+    .netmon-prey-card {
+        border: 1.5px solid #10B981 !important;
+        background: rgba(16, 185, 129, 0.14) !important;
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.28) !important;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #08080C; }
+    ::-webkit-scrollbar-thumb { background: #2A2A3A; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+</style>
+
+<script id="netmon-v9-hud">
+(function() {
+    const params = new URLSearchParams(window.location.search);
+    const isOverlay = params.get('overlay') === '1';
+    const isEmbedded = isOverlay || params.get('embedded') === '1' || navigator.userAgent.includes('QtWebEngine');
+
+    function applyBodyClasses() {
+        if (!document.body) return;
+        if (isEmbedded) document.body.classList.add('netmon-embedded');
+        if (isOverlay) {
+            document.documentElement.style.background = 'transparent';
+            document.body.classList.add('netmon-overlay');
+        }
+    }
+    document.addEventListener('DOMContentLoaded', applyBodyClasses);
+    applyBodyClasses();
+
+    // Force optimal v9.0 defaults (Real Resource Icons + Count + Distance + Mists + T4-T8 ALL ON)
+    window.onGlobalsReady && window.onGlobalsReady(function() {
+        try {
+            if (!localStorage.getItem('netmon_v9_init')) {
+                const ss = window.settingsSync;
+                if (ss) {
+                    ss.setBool('settingRadarFitToScreen', true);
+                    ss.setBool('settingRadarPlayersBeside', true);
+                    ss.setBool('settingRadarMapBackground', true);
+                    ss.setBool('settingRadarHudZoneInfo', true);
+                    ss.setBool('settingRadarHudStats', true);
+                    ss.setBool('settingRadarResourceCount', true);
+                    ss.setBool('settingRadarResourceDistance', true);
+                    ss.setBool('settingRadarResourceTierBadges', false); // Real images!
+                    ss.setBool('settingRadarResourceClusters', false);   // Individual icons!
+                    ss.setFloat('settingRadarIconSize', 1.15);
+                    ss.setBool('settingPlayersDetect', true);
+                    ss.setBool('settingPlayersHostile', true);
+                    ss.setBool('settingPlayersFaction', true);
+                    ss.setBool('settingPlayersPassive', true);
+                    ss.setBool('settingMistsSolo', true);
+                    ss.setBool('settingMistsDuo', true);
+                    ss.setBool('settingMistsWisps', true);
+                    ss.setBool('settingMistsWispCages', true);
+                    ss.setBool('settingMistsKnightfallAbbey', true);
+                    ss.setBool('settingUiRadarSettingsOpen', false);
+                }
+                localStorage.setItem('netmon_v9_init', '1');
+            }
+        } catch (e) {}
+    });
+
+    // Live Zoom, Icon Size, Toggle, and Resource Tier Matrix Bridge
+    window._setNetMonZoom = function(z) {
+        try {
+            if (window.settingsSync) {
+                window.settingsSync.setFloat('settingRadarZoom', Math.max(0.25, Math.min(3.0, Number(z))));
+            }
+        } catch (e) {}
+    };
+
+    window._setNetMonIconSize = function(sz) {
+        try {
+            if (window.settingsSync) {
+                window.settingsSync.setFloat('settingRadarIconSize', Math.max(0.6, Math.min(2.0, Number(sz))));
+            }
+        } catch (e) {}
+    };
+
+    window._applyNetMonToggle = function(key, val) {
+        try {
+            if (window.settingsSync) {
+                window.settingsSync.setBool(key, !!val);
+            }
+        } catch (e) {}
+    };
+
+    // Quick 1-click Resource Tier & Enchant Filter (updates ALL Static + Living resources cleanly)
+    window._applyNetMonResourceFilter = function(minTier, enchOnly) {
+        try {
+            const ss = window.settingsSync;
+            if (!ss) return;
+            const tiers = [1, 2, 3, 4, 5, 6, 7, 8];
+            const matrix = {
+                e0: tiers.map(t => (!enchOnly) && (t >= minTier)),
+                e1: tiers.map(t => t >= minTier),
+                e2: tiers.map(t => t >= minTier),
+                e3: tiers.map(t => t >= minTier),
+                e4: tiers.map(t => t >= minTier),
+            };
+            const jsonStr = JSON.stringify(matrix);
+            const types = ['Fiber', 'Hide', 'Wood', 'Ore', 'Rock'];
+            const kinds = ['Static', 'Living'];
+            for (const r of types) {
+                for (const k of kinds) {
+                    ss.set(`settingResources${k}${r}`, jsonStr);
+                }
+            }
+        } catch (e) {}
+    };
+
+    // Mouse wheel smooth zoom on Radar Canvas
+    document.addEventListener('wheel', function(e) {
+        const container = document.getElementById('canvasContainer');
+        if (!container || !container.contains(e.target)) return;
+        if (!window.settingsSync) return;
+        e.preventDefault();
+        const cur = parseFloat(window.settingsSync.getNumber('settingRadarZoom') || 1.0);
+        const delta = e.deltaY < 0 ? 0.15 : -0.15;
+        const next = Math.round(Math.max(0.25, Math.min(3.0, cur + delta)) * 100) / 100;
+        window.settingsSync.setFloat('settingRadarZoom', next);
+    }, { passive: false });
+
+    // --- Tactical Alerts: Ganker + Dismounted + Gank Squad + Easy Prey ---
+    const GANKER_KEYS = ['BEARPAWS', 'DOUBLEBLADED', 'FIEND', 'GRAVEGUARD', 'CLAWPAIR', 'BLOODLETTER', 'CARVING', 'DUALSWORD', 'DUSKWEAVER'];
+    const PREY_KEYS = ['GATHERER', 'OX', 'MULE', 'T3_', 'T4_'];
+    let prevMountedSet = new Set();
+    let lastSoundTs = 0;
+
+    function playTone(freq1, freq2, type) {
+        if (isOverlay) return;
+        const now = Date.now();
+        if (now - lastSoundTs < 3000) return;
+        lastSoundTs = now;
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || 'triangle';
+            osc.frequency.setValueAtTime(freq1, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(freq2, ctx.currentTime + 0.14);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.30);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.32);
+        } catch (e) {}
+    }
+
+    function ensureHudBar() {
+        let bar = document.getElementById('netmonHudBar');
+        if (!bar && document.body) {
+            bar = document.createElement('div');
+            bar.id = 'netmonHudBar';
+            bar.style.cssText = 'position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:none;font-family:Segoe UI,Tahoma,sans-serif;';
+            const mk = (id, bg, border) => {
+                const d = document.createElement('div');
+                d.id = id;
+                d.style.cssText = `display:none;padding:5px 12px;border-radius:8px;font-weight:900;font-size:11.5px;color:#fff;background:${bg};border:1px solid ${border};box-shadow:0 0 16px ${bg};white-space:nowrap;`;
+                return d;
+            };
+            bar.appendChild(mk('nmDismountPill', 'rgba(220,38,38,0.95)', '#FCA5A5'));
+            bar.appendChild(mk('nmGankerPill', 'rgba(185,28,28,0.94)', '#F87171'));
+            bar.appendChild(mk('nmSquadPill', 'rgba(217,119,6,0.95)', '#FCD34D'));
+            bar.appendChild(mk('nmPreyPill', 'rgba(5,150,105,0.94)', '#6EE7B7'));
+            document.body.appendChild(bar);
+        }
+        return bar;
+    }
+
+    setInterval(function() {
+        try {
+            ensureHudBar();
+            const list = document.getElementById('playersListContainer');
+            const disEl = document.getElementById('nmDismountPill');
+            const gankEl = document.getElementById('nmGankerPill');
+            const sqEl = document.getElementById('nmSquadPill');
+            const preyEl = document.getElementById('nmPreyPill');
+            if (!disEl || !gankEl || !sqEl || !preyEl || !list) return;
+
+            const cards = list.querySelectorAll(':scope > div > div > div, .player-card');
+            let gankerHit = null;
+            let preyCount = 0;
+            let dismountedName = null;
+            const curMountedSet = new Set();
+            const guildCounts = {};
+
+            cards.forEach(card => {
+                const raw = (card.innerHTML || '').toUpperCase();
+                const txt = (card.innerText || '').trim();
+                if (!txt || txt.length < 2) return;
+                const firstLine = txt.split('\n')[0].trim();
+
+                const isMounted = raw.includes('MOUNTED');
+                if (isMounted) curMountedSet.add(firstLine);
+                else if (prevMountedSet.has(firstLine)) dismountedName = firstLine;
+
+                const gm = txt.match(/\[([^\]]{2,30})\]/);
+                if (gm) guildCounts[gm[1]] = (guildCounts[gm[1]] || 0) + 1;
+
+                card.classList.remove('netmon-ganker-card', 'netmon-prey-card');
+                const gHit = GANKER_KEYS.find(k => raw.includes(k));
+                if (gHit) {
+                    gankerHit = gHit;
+                    card.classList.add('netmon-ganker-card');
+                } else if (PREY_KEYS.some(k => raw.includes(k))) {
+                    preyCount++;
+                    card.classList.add('netmon-prey-card');
+                }
+            });
+
+            prevMountedSet = curMountedSet;
+
+            if (dismountedName) {
+                disEl.textContent = '🚨 نزل من الماونت: ' + dismountedName + '!';
+                disEl.style.display = 'block';
+                playTone(720, 960, 'sawtooth');
+            } else disEl.style.display = 'none';
+
+            if (gankerHit) {
+                gankEl.textContent = '⚠️ خطر جانكر (' + gankerHit + ')';
+                gankEl.style.display = 'block';
+                playTone(540, 740, 'triangle');
+            } else gankEl.style.display = 'none';
+
+            const squadGuild = Object.keys(guildCounts).find(g => guildCounts[g] >= 2);
+            if (squadGuild) {
+                sqEl.textContent = '⚠️ كمين جيلد: [' + squadGuild + '] (' + guildCounts[squadGuild] + ')';
+                sqEl.style.display = 'block';
+            } else sqEl.style.display = 'none';
+
+            if (preyCount > 0) {
+                preyEl.textContent = '🎯 صيدة سهلة (' + preyCount + ')';
+                preyEl.style.display = 'block';
+            } else preyEl.style.display = 'none';
+        } catch (e) {}
+    }, 450);
+})();
+</script>
+
+</head>
+<body class="bg-base-100 text-base-content font-display">
+    <div class="flex h-dvh">
+        {{template "layouts/sidebar.gohtml" .}}
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            {{template "layouts/header.gohtml" .}}
+
+            <main id="page-content"
+                  class="flex-1 overflow-y-auto p-2 sm:p-6 phone-landscape:p-2 bg-base-100"
+                  data-page="{{.Page}}"
+                  data-is-host="{{.IsHost}}"
+                  hx-swap="innerHTML transition:true"
+                  hx-swap-oob="true">
+                <div class="container mx-auto animate-in has-[#radarLayout[data-players-beside]]:max-w-none">
+                    {{if eq .Page "radar"}}{{template "pages/radar" .}}
+                    {{else if eq .Page "players"}}{{template "pages/players" .}}
+                    {{else if eq .Page "resources"}}{{template "pages/resources" .}}
+                    {{else if eq .Page "enemies"}}{{template "pages/enemies" .}}
+                    {{else if eq .Page "chests"}}{{template "pages/chests" .}}
+                    {{else if eq .Page "ignorelist"}}{{template "pages/ignorelist" .}}
+                    {{else if eq .Page "settings"}}{{template "pages/settings" .}}
+                    {{else}}{{template "pages/radar" .}}{{end}}
+                </div>
+
+                {{if eq .Page "radar"}}{{template "scripts/radar" .}}
+                {{else if eq .Page "players"}}{{template "scripts/players" .}}
+                {{else if eq .Page "resources"}}{{template "scripts/resources" .}}
+                {{else if eq .Page "enemies"}}{{template "scripts/enemies" .}}
+                {{else if eq .Page "chests"}}{{template "scripts/chests" .}}
+                {{else if eq .Page "ignorelist"}}{{template "scripts/ignorelist" .}}
+                {{else if eq .Page "settings"}}{{template "scripts/settings" .}}
+                {{end}}
+            </main>
+        </div>
+    </div>
+
+    <div id="mobile-overlay"
+         onclick="window.sidebar.closeMobile()"
+         class="mobile-menu-overlay fixed inset-0 z-30 bg-black/50 md:hidden phone-landscape:block">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => window.sidebar.init());
+
+        // Page lifecycle cleanup - prevents memory leaks on navigation
+        document.addEventListener('htmx:beforeSwap', (e) => {
+            if (e.detail.target?.id === 'page-content') {
+                e.detail.target.style.opacity = '0';
+                // Dispatch cleanup event for page scripts to unregister listeners
+                document.dispatchEvent(new CustomEvent('pageCleanup'));
+            }
+        });
+
+        // Only create icons within swapped content (not globally)
+        document.addEventListener('htmx:afterSwap', (e) => {
+            if (e.detail.target && window.lucide) {
+                // Defer icon creation to next frame to avoid blocking
+                requestAnimationFrame(() => {
+                    lucide.createIcons({ nodes: [e.detail.target] });
+                });
+            }
+        });
+
+        document.addEventListener('htmx:afterSettle', (e) => {
+            if (e.detail.target?.id === 'page-content') {
+                requestAnimationFrame(() => e.detail.target.style.opacity = '1');
+            }
+        });
+
+        // Update sidebar active state on navigation
+        for (const event of ['htmx:pushedIntoHistory', 'htmx:historyRestore']) {
+            document.addEventListener(event, () => window.sidebar.markActive(window.location.pathname));
+        }
+    </script>
+</body>
+</html>
+{{end}}

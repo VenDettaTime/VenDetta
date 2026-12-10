@@ -1,0 +1,24 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": {
+      "Major": 2,
+      "Minor": 1,
+      "Patch": 0,
+      "Build": 0
+    },
+    "ProductVersion": {
+      "Major": 2,
+      "Minor": 1,
+      "Patch": 0,
+      "Build": 0
+    }
+  },
+  "StringFileInfo": {
+    "FileDescription": "SovereignEngine v10.0 - Zero-Delay Telemetry",
+    "FileVersion": "2.1.0",
+    "ProductName": "SovereignEngine v10.0",
+    "ProductVersion": "2.1.0",
+    "LegalCopyright": "MIT License"
+  },
+  "IconPath": "../../web/images/favicon.ico"
+}
