@@ -1,0 +1,6 @@
+{
+  "manifest_url": "",
+  "auto_check_ota": true,
+  "auto_apply_patches": false,
+  "channel": "stable"
+}

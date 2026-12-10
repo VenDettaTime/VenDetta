@@ -1,0 +1,260 @@
+{
+  "app": "VenDetta Crimson Noir Edition",
+  "version": "64.0.0",
+  "released_at": "2026-12-09 01:44:53 UTC",
+  "changelog": "v64.0.0 Caerleon Zero-Transport Black Market Sniper (0 Red-Zone Risk!): (1) Adds Engine #10 `scan_caerleon_zero_transport_bm` scanning all 3 inside-Caerleon -> Black Market loops (Direct 15-Step Flip, Caerleon Enchant -> BM, Caerleon Quality Reroll -> BM) live on Europe server; (2) Fetches Black Market prices for all 90 gear bases x 4 enchantments; (3) Adds 1-click '🏰 كيرليون ➔ BM (0 نقل!)' button in Tab #0; (4) Adds Black Market-aware Guided Wizard that verifies live Caerleon Marketplace OP 81 cost first, protects against traps, guides a safe 1-2 piece test at Black Market (since BM has no Buy tab), and automatically locks onto exact live Black Market OP 82 quantities once you click Sell at Black Market.",
+  "files": {
+    "sovereign_radar.py": {
+      "sha256": "d917874391caa3662ffb61dc8aff06b200402b09d4c2e0b612a8da7a00c8f78b",
+      "size": 852568
+    },
+    "sovereign_evolution.py": {
+      "sha256": "27131240f5234df1c637ff33fda098f0a6b9d64237e2c672c744c6dab5d0a0a2",
+      "size": 25343
+    },
+    "sovereign_audio.py": {
+      "sha256": "e71a44560e2de4b05b787193f52f03db293d834412487bd5a26af4a6a5a343bc",
+      "size": 12557
+    },
+    "sovereign_zone_advisor.py": {
+      "sha256": "bbd11fa58ba5af1fa92396293c79516aa84a741383951e4383f2b405642201cf",
+      "size": 11592
+    },
+    "sovereign_updater.py": {
+      "sha256": "dd19e09d401b81de6f56cf8898a4ffcad3249561046f9cd9340e6e870f8c8e06",
+      "size": 20808
+    },
+    "sovereign_plugins.py": {
+      "sha256": "6a8dd7b835c0cd7c488dd3f18440e25ce3d1e07ee63d15d2210169644e7210d9",
+      "size": 3750
+    },
+    "sovereign_trip_ledger.py": {
+      "sha256": "e0443ce1b53d374b290a6da914cc52650bdcc6e316c66b6819da73e023650963",
+      "size": 19497
+    },
+    "sovereign_superhero.py": {
+      "sha256": "138ef31bdd5259f2d2a8b6c0649c098d132fd4ecd49b32f318ae00f2c64c739a",
+      "size": 41422
+    },
+    "sovereign_market.py": {
+      "sha256": "74511a54bc5afa29b8180f5b5d3ae802dfeb41027a9525f5de0c073bcc99dba1",
+      "size": 17209
+    },
+    "sovereign_bidi.py": {
+      "sha256": "5e175a500b95857f789d8a3e26d581772a2d910c00fa558bda12495b12665235",
+      "size": 4758
+    },
+    "sovereign_profile_api.py": {
+      "sha256": "6615587910305ce12415450b57ba5fa0c189f5afe903f8d0833fd1c9019d232a",
+      "size": 5793
+    },
+    "sovereign_map_hd.py": {
+      "sha256": "725220ab10a59b924af9c38cf8d7828cd5a3bea39e8a321af60db5da0f68736a",
+      "size": 2360
+    },
+    "sovereign_screen_reader.py": {
+      "sha256": "1986900b4b38bfa821123668003873959927f49ff9e50a56e1542e53d51c805b",
+      "size": 32614
+    },
+    "sovereign_auto_map.py": {
+      "sha256": "4e1790ccc7ed46baddf23043135ac9f1ed2290931fbae29f208d33b0775c9e5b",
+      "size": 15939
+    },
+    "sovereign_ai_brain.py": {
+      "sha256": "b377821e6d903dd35919361f32bc270a56fde03a222741832e56a4c029a5ce83",
+      "size": 18404
+    },
+    "sovereign_vision.py": {
+      "sha256": "c66a7e89d706e9a688560b0feca8de026032f74ec4e1cfc191ddb06a8f4cf8bc",
+      "size": 47431
+    },
+    "sovereign_diagnostics.py": {
+      "sha256": "c0c2c2ea7534301d5785c7aea5fb2e3b7db2fdaf33f4000a37e56d97533bdd02",
+      "size": 14565
+    },
+    "sovereign_cleaner.py": {
+      "sha256": "f0124eb14fd7014e00ca6fef2168d2de3a1aca2a34f82d32304713627a0e85c9",
+      "size": 7804
+    },
+    "sovereign_game_files.py": {
+      "sha256": "18517ee2d13be641797d9534d7e1eb81426095e3692b3da534bb0aec0859addd",
+      "size": 53622
+    },
+    "sovereign_gatherer.py": {
+      "sha256": "0fa7127cd17ae4f07462a2294c4f541a0615e878615cb931de3bac869e306406",
+      "size": 20541
+    },
+    "sovereign_angler.py": {
+      "sha256": "b1cc981c9e4728ca8037431114a252ca8b72165936cfbb590fe9ba425066d4d8",
+      "size": 15367
+    },
+    "sovereign_hacker_suite.py": {
+      "sha256": "f830b2ca8b092029777181dbec82e3d177b0a6d074eef51ec76c6c3ee3234ddb",
+      "size": 14996
+    },
+    "sovereign_autofarm.py": {
+      "sha256": "7cc5eff573ce1d46f9c9ea3ea288c8d28a09d31f4121c69f311b1378d576b8c4",
+      "size": 227044
+    },
+    "sovereign_faction_zvz.py": {
+      "sha256": "f809741af759333bf9e6e0728546b9ca20afbd38b6a20fc5e6f31615186b3848",
+      "size": 27166
+    },
+    "sovereign_bz_uncatchable.py": {
+      "sha256": "634e4cef15e0acb12dbfbfd0e0ed5e5ff66fe188d21c8ae087f7d79ef73053c4",
+      "size": 25094
+    },
+    "sovereign_caerleon_bm.py": {
+      "sha256": "3a6a426ef5d10f8c5624d2fda0901106c736557b01f5374f5efea4e6e21b4e56",
+      "size": 19373
+    },
+    "sovereign_pvp_tactics.py": {
+      "sha256": "4cc360440dd5f480af5d1476cc1e507d87122d53fe73b5a7c0be6c86bf4b3179",
+      "size": 41776
+    },
+    "sovereign_xor_solver.py": {
+      "sha256": "7eb28ec4f5333a989614b2279ea9f47cd8716c4de5ca0ac499a61e0aca3116ef",
+      "size": 68605
+    },
+    "sovereign_patch_adapt.py": {
+      "sha256": "58904b408c81585f36760f893b26afda673f2cf8a552b9b32d53a20114e8734a",
+      "size": 20697
+    },
+    "sovereign_full_audit.py": {
+      "sha256": "be40c332ff333627eb3aa98848fc96e30b695f49d538d723703b8e31185bba5f",
+      "size": 29391
+    },
+    "sovereign_map_calibrator.py": {
+      "sha256": "284a66194c1e4bd0908d562bbcbcfa775d1b2f79933f782de8dd40e7ed8eb7d0",
+      "size": 9118
+    },
+    "nexus/__init__.py": {
+      "sha256": "2c0b9341c7b05cf02a17138121433f27f94836e2e8d702b4412d28255c7869ed",
+      "size": 74
+    },
+    "nexus/brain.py": {
+      "sha256": "106dc8f1d8e99faa1275ec1c510e6ffc3bbc1d2a2e36c009f7fa1a330959277c",
+      "size": 2721
+    },
+    "nexus/catalog.py": {
+      "sha256": "ce597e57e8655f67001b650181414601636fe0a7e99c71b54206f95600bb8c02",
+      "size": 22255
+    },
+    "nexus/data.py": {
+      "sha256": "0f532f307f8389b4ee1f29186b21fd709b379df96d9c4b0b706f1bb6b2822f2f",
+      "size": 6412
+    },
+    "nexus/engine.py": {
+      "sha256": "5621fb342bc5cbbf725e22fbd46f81945082da1cee19a6776c77be55f4846e6d",
+      "size": 137065
+    },
+    "nexus/storage.py": {
+      "sha256": "d2cfd9b3eb6746a581c64f0fdd0d4a6ecc065e2efb569c80325a00f5a2803140",
+      "size": 4182
+    },
+    "nexus/ui.py": {
+      "sha256": "a474827bffa9336007591869efbf8f28ccff8306a69aacbecdb024928b974618",
+      "size": 233249
+    },
+    "nexus/quant.py": {
+      "sha256": "cf4e7a56e1da2839a38320e28f39828cdbdd3763a107a68279499b41324bd94c",
+      "size": 31914
+    },
+    "nexus/foundry_sniper.py": {
+      "sha256": "272148e31c8c4868250d00608cc87f0fd7952dbd9e58447b7a3ac3756781dd26",
+      "size": 118204
+    },
+    "nexus/guided_coach.py": {
+      "sha256": "4248b1defd31b777b956baec7ad57a5e295fd967d69c135d430289ba9b79bcae",
+      "size": 58690
+    },
+    "setup_and_build_exe.py": {
+      "sha256": "3df045ab1ba7d27ccbb2714580fdb8f24a77cd6712989753d4a65ac49eff4758",
+      "size": 18956
+    },
+    "START_VENDETTA.bat": {
+      "sha256": "5722bd1cb16268462fe86285979ed68aa22db0c4b3eafb1c3acc255bcd809a2c",
+      "size": 2647
+    },
+    "REBUILD_EXE.bat": {
+      "sha256": "de7e0107dca77836ea70443e64a643729496d8d701248a29c85b9d94bab22313",
+      "size": 85
+    },
+    "INSTALL_PATCH.bat": {
+      "sha256": "238d12d9fed2ce0a9aab261655319069baf0c3032375e4c592dd882c63f73eea",
+      "size": 1948
+    },
+    "CLEAN_RESET.bat": {
+      "sha256": "1ce8a405d8bcbb988836d25fa169b20d92ba54f6cf8ee8e9229b7d0cdc751742",
+      "size": 809
+    },
+    "assets/vendetta_emblem.png": {
+      "sha256": "eb77d4dffd890a6b4fb98c98273a37a602cb589dc4a77e3efcbba83ca7298946",
+      "size": 24375
+    },
+    "assets/apex_hero_banner.png": {
+      "sha256": "a44c8e4fe43ef6d49473dad69d27d5b8d07d6a2fd53075f344cd40b9b17ced05",
+      "size": 28539
+    },
+    "assets/icon.ico": {
+      "sha256": "6f790df234f7117512209e31d288f729bf670c19f21d07d308f2a2978bb815b5",
+      "size": 50767
+    },
+    "download_all_maps.py": {
+      "sha256": "6d966332fd262737e0821dfb76b1be2a11f561aee9d914ddfcc659509ffba7a2",
+      "size": 38303
+    },
+    "download_all_maps.bat": {
+      "sha256": "c34bed2fd7cea304653270829a854cdb58cc885407b07d9d3f87f23b5807ecce",
+      "size": 367
+    },
+    "publish_update.py": {
+      "sha256": "998d7342bc968c97475b23fd88715952cf2da56684fcf08abba648ebc3d08025",
+      "size": 6785
+    },
+    "requirements.txt": {
+      "sha256": "4ac8446a3e01497e1e2fccd15a8a0ba747d31086f0c893ad53511682ba4a357e",
+      "size": 75
+    },
+    "START_VENDETTA_ALL_IN_ONE.bat": {
+      "sha256": "5722bd1cb16268462fe86285979ed68aa22db0c4b3eafb1c3acc255bcd809a2c",
+      "size": 2647
+    },
+    "run_vendetta.bat": {
+      "sha256": "5722bd1cb16268462fe86285979ed68aa22db0c4b3eafb1c3acc255bcd809a2c",
+      "size": 2647
+    },
+    "run_sovereign.bat": {
+      "sha256": "5722bd1cb16268462fe86285979ed68aa22db0c4b3eafb1c3acc255bcd809a2c",
+      "size": 2647
+    },
+    "build_engine.bat": {
+      "sha256": "3a5493f36c66617f428daa3cc7e968a89c54ee383377a14c1d6449b8cbda9fc6",
+      "size": 870
+    },
+    "build_exe.bat": {
+      "sha256": "de7e0107dca77836ea70443e64a643729496d8d701248a29c85b9d94bab22313",
+      "size": 85
+    },
+    "create_update_patch.bat": {
+      "sha256": "15c4164a6075cfa4814557f4c91d1c8979507fbe20630e616fda8a33b092ae12",
+      "size": 159
+    },
+    "engine_version.txt": {
+      "sha256": "6c2dfae0a63323a2b9a90c5f3b8fe2b277eee32068734fe6bf4d24e25ec0b2a1",
+      "size": 42
+    },
+    "README_AR.md": {
+      "sha256": "8d36e380e3fade7f8c1ced17d850670cd1bcabbf2e56c423b04259c4ecbe2042",
+      "size": 2231
+    },
+    "plugins/safe_recall_reminder.py": {
+      "sha256": "6ad7f5711344ea526711061310f50f85c04d0988d9ae0cb884fb390009ccdb58",
+      "size": 1673
+    },
+    "plugins/solo_milestones.py": {
+      "sha256": "6ffbaad78bce88529a1353c81328075b9ae4f153cc258bda1d46467dcedd380c",
+      "size": 1668
+    }
+  }
+}
